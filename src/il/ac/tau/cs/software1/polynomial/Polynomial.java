@@ -129,8 +129,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.degree == 0)
+			return new Polynomial();
+		double[] firstDerivativeCoefficients = new double[this.degree];
+		for (int i = 1; i <= this.degree; i++)
+			firstDerivativeCoefficients[i - 1] = i * this.coefficients[i];
+		return new Polynomial(firstDerivativeCoefficients);
 	}
 
 	/*
