@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class CollectionsExercise {
 
@@ -49,7 +51,12 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> resultList = new ArrayList<Integer>(lst);
+		Collections.sort(resultList, (a, b) -> {
+			double cosA = Math.cos(a % p);
+			double cosB = Math.cos(b % p);
+			return Double.compare(cosA, cosB);
+		});
+		return resultList;
 	}
 }
